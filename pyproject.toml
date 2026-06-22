@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "number-recognition"
+version = "0.1.0"
+description = "Russian spoken-number recognition with a compact Conformer CTC model and candidate rescoring."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Dmitriy Jabovskiy" }
+]
+keywords = ["asr", "speech-recognition", "pytorch", "ctc", "russian", "kaggle"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+train = [
+  "kaggle>=1.6",
+  "librosa>=0.10",
+  "numpy>=1.24",
+  "optuna>=3.5",
+  "pandas>=2.0",
+  "torch>=2.1",
+  "torchaudio>=2.1",
+  "tqdm>=4.66",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+number-recognition = "number_recognition.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
